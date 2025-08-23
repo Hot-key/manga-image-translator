@@ -94,6 +94,7 @@ class Inpainter(str, Enum):
     lama_large = "lama_large"
     lama_mpe = "lama_mpe"
     sd = "sd"
+    qwen = "qwen"
     none = "none"
     original = "original"
 
@@ -295,6 +296,16 @@ class InpainterConfig(BaseModel):
     """Size of image used for inpainting (too large will result in OOM)"""
     inpainting_precision: InpaintPrecision = InpaintPrecision.bf16
     """Inpainting precision for lama, use bf16 while you can."""
+    
+    # Qwen-Image-Edit specific configurations
+    qwen_quantization: str = "4bit"
+    """Quantization for Qwen model: '4bit', '8bit', or 'none'"""
+    qwen_max_size: int = 512
+    """Maximum image size for Qwen processing to fit in GPU memory"""
+    qwen_crop_padding: int = 50
+    """Padding around ROI when cropping for Qwen processing"""
+    qwen_prompt: str = "remove text and fill with appropriate background"
+    """Prompt for Qwen image editing"""
 
 class ColorizerConfig(BaseModel):
     colorization_size: int = 576
